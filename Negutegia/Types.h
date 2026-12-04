@@ -4,7 +4,7 @@
 // Actuator systems (same order as the systems flow chart)
 enum Act : uint8_t {
   ACT_COOL = 0,   // Hoztu      -> fans
-  ACT_HEAT,       // Berotu     -> AC dimmers + heaters
+  ACT_HEAT,       // Berotu     -> AC dimmer + heater
   ACT_HUMIDIFY,   // Hezetu     -> humidifier
   ACT_IRRIGATE,   // Ureztatu   -> pump relay
   ACT_LIGHT,      // Argiztatu  -> LED strip
