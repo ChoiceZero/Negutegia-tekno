@@ -1,0 +1,17 @@
+{
+  "name": "negutegia-simulator",
+  "version": "1.0.0",
+  "description": "Runs the Negutegia greenhouse firmware (Arduino Mega 2560) on an emulated ATmega2560 with a browser UI",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node run.mjs",
+    "sim": "node sim.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "avr8js": "~0.21.1"
+  }
+}

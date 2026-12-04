@@ -77,3 +77,15 @@ The pump switches itself off after 5 minutes in manual mode.
 - **Mains:** dimmer timing assumes 50 Hz.
 
 All thresholds, hysteresis values and timings are in `include/Config.h` and `src/Types.cpp`.
+
+## Simulator (no board needed)
+
+The firmware can be run in the browser on an emulated ATmega2560 (SSD1306 OLED, BME280, LDR, buttons,
+mains zero-cross and all outputs simulated). Requirements: **Node.js 18+**, plus **PlatformIO Core**
+if the firmware has not been built yet (`python -m pip install platformio`).
+
+```bash
+node simulator/run.mjs        # installs deps, builds the firmware if needed, starts and opens the browser
+```
+
+See [simulator/README.md](simulator/README.md) for installation, options, controls, how it works and limitations.
