@@ -6,72 +6,47 @@ namespace {
 
 enum : uint8_t { IDLE, WAIT_FIRE, PULSE };
 
-struct Channel {
-  volatile uint8_t* gatePort;
-  uint8_t gateMask;
-  volatile uint16_t delayTicks;  // Timer1 ticks from Z-C to firing
-  volatile bool enabled;
-  volatile uint8_t state;
-  volatile uint32_t lastZcMs;
-  uint8_t percent;
-};
-
-Channel ch[2];
+volatile uint8_t* gatePort;
+uint8_t gateMask;
+volatile uint16_t delayTicks;  // Timer1 ticks from Z-C to firing
+volatile bool enabled = false;
+volatile uint8_t state = IDLE;
+volatile uint32_t lastZcMs = 0;
+uint8_t percent_ = 0;
 
 constexpr uint16_t usToTicks(uint16_t us) { return us * 2; }  // 16 MHz / 8
 
-inline void gateLow(Channel& c) { *c.gatePort &= ~c.gateMask; }
-inline void gateHigh(Channel& c) { *c.gatePort |= c.gateMask; }
+inline void gateLow() { *gatePort &= ~gateMask; }
+inline void gateHigh() { *gatePort |= gateMask; }
 
-// Called on every zero-crossing of channel i. ocr/ocie/ocf select the
-// Timer1 compare unit (A for channel 0, B for channel 1).
-inline void onZeroCross(Channel& c, volatile uint16_t& ocr, uint8_t ocieBit, uint8_t ocfBit) {
-  c.lastZcMs = millis();
-  gateLow(c);
-  if (!c.enabled) {
-    TIMSK1 &= ~_BV(ocieBit);
-    c.state = IDLE;
+// Called on every zero-crossing: schedule the triac firing on Timer1 compare A.
+void onZeroCross() {
+  lastZcMs = millis();
+  gateLow();
+  if (!enabled) {
+    TIMSK1 &= ~_BV(OCIE1A);
+    state = IDLE;
     return;
   }
-  ocr = TCNT1 + c.delayTicks;
-  TIFR1 = _BV(ocfBit);  // clear a stale compare flag
-  c.state = WAIT_FIRE;
-  TIMSK1 |= _BV(ocieBit);
-}
-
-inline void onCompare(Channel& c, volatile uint16_t& ocr, uint8_t ocieBit) {
-  if (c.state == WAIT_FIRE) {
-    gateHigh(c);  // trigger the triac
-    ocr += usToTicks(Cfg::DIMMER_GATE_PULSE_US);
-    c.state = PULSE;
-  } else {
-    gateLow(c);   // triac latches until the next zero-crossing
-    TIMSK1 &= ~_BV(ocieBit);
-    c.state = IDLE;
-  }
-}
-
-void zc0() { onZeroCross(ch[0], OCR1A, OCIE1A, OCF1A); }
-void zc1() { onZeroCross(ch[1], OCR1B, OCIE1B, OCF1B); }
-
-void initChannel(uint8_t i, uint8_t gatePin, uint8_t zcPin, void (*isr)()) {
-  pinMode(gatePin, OUTPUT);
-  digitalWrite(gatePin, LOW);
-  ch[i].gatePort = portOutputRegister(digitalPinToPort(gatePin));
-  ch[i].gateMask = digitalPinToBitMask(gatePin);
-  ch[i].delayTicks = usToTicks(Cfg::DIMMER_MAX_DELAY_US);
-  ch[i].enabled = false;
-  ch[i].state = IDLE;
-  ch[i].lastZcMs = 0;
-  ch[i].percent = 0;
-  pinMode(zcPin, INPUT);
-  attachInterrupt(digitalPinToInterrupt(zcPin), isr, RISING);
+  OCR1A = TCNT1 + delayTicks;
+  TIFR1 = _BV(OCF1A);  // clear a stale compare flag
+  state = WAIT_FIRE;
+  TIMSK1 |= _BV(OCIE1A);
 }
 
 }  // namespace
 
-ISR(TIMER1_COMPA_vect) { onCompare(ch[0], OCR1A, OCIE1A); }
-ISR(TIMER1_COMPB_vect) { onCompare(ch[1], OCR1B, OCIE1B); }
+ISR(TIMER1_COMPA_vect) {
+  if (state == WAIT_FIRE) {
+    gateHigh();  // trigger the triac
+    OCR1A += usToTicks(Cfg::DIMMER_GATE_PULSE_US);
+    state = PULSE;
+  } else {
+    gateLow();   // triac latches until the next zero-crossing
+    TIMSK1 &= ~_BV(OCIE1A);
+    state = IDLE;
+  }
+}
 
 namespace AcDimmer {
 
@@ -83,34 +58,40 @@ void begin() {
     TCNT1 = 0;
     TIMSK1 = 0;
   }
-  initChannel(0, Pins::DIMMER1_GATE, Pins::DIMMER1_ZC, zc0);
-  initChannel(1, Pins::DIMMER2_GATE, Pins::DIMMER2_ZC, zc1);
+  pinMode(Pins::DIMMER_GATE, OUTPUT);
+  digitalWrite(Pins::DIMMER_GATE, LOW);
+  gatePort = portOutputRegister(digitalPinToPort(Pins::DIMMER_GATE));
+  gateMask = digitalPinToBitMask(Pins::DIMMER_GATE);
+  delayTicks = usToTicks(Cfg::DIMMER_MAX_DELAY_US);
+  enabled = false;
+  state = IDLE;
+  lastZcMs = 0;
+  percent_ = 0;
+  pinMode(Pins::DIMMER_ZC, INPUT);
+  attachInterrupt(digitalPinToInterrupt(Pins::DIMMER_ZC), onZeroCross, RISING);
 }
 
-void setPower(uint8_t channel, uint8_t percent) {
-  if (channel > 1) return;
+void setPower(uint8_t percent) {
   if (percent > 100) percent = 100;
-  Channel& c = ch[channel];
-  if (percent == c.percent) return;
-  c.percent = percent;
+  if (percent == percent_) return;
+  percent_ = percent;
 
   // Linear map of power to firing delay (later firing = less power)
   uint16_t delayUs = Cfg::DIMMER_MAX_DELAY_US -
                      static_cast<uint32_t>(Cfg::DIMMER_MAX_DELAY_US - Cfg::DIMMER_MIN_DELAY_US) *
                          (percent > 0 ? percent - 1 : 0) / 99;
   ATOMIC_BLOCK(ATOMIC_RESTORESTATE) {
-    c.delayTicks = usToTicks(delayUs);
-    c.enabled = percent > 0;
-    if (!c.enabled) gateLow(c);
+    delayTicks = usToTicks(delayUs);
+    enabled = percent > 0;
+    if (!enabled) gateLow();
   }
 }
 
-uint8_t power(uint8_t channel) { return channel > 1 ? 0 : ch[channel].percent; }
+uint8_t power() { return percent_; }
 
-bool mainsDetected(uint8_t channel) {
-  if (channel > 1) return false;
+bool mainsDetected() {
   uint32_t last;
-  ATOMIC_BLOCK(ATOMIC_RESTORESTATE) { last = ch[channel].lastZcMs; }
+  ATOMIC_BLOCK(ATOMIC_RESTORESTATE) { last = lastZcMs; }
   return last != 0 && millis() - last < 100;
 }
 

@@ -7,7 +7,7 @@ class Actuators {
   void begin();
   void set(Act a, bool on);
   bool isOn(Act a) const { return state_[a]; }
-  // Heater power used while ACT_HEAT is on (both dimmers)
+  // Heater power used while ACT_HEAT is on (the dimmer)
   void setHeaterPower(uint8_t percent);
   uint8_t heaterPower() const { return heaterPower_; }
   void allOff();

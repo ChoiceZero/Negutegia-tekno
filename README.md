@@ -28,8 +28,7 @@ Libraries (installed automatically): Adafruit GFX, Adafruit SSD1306, Adafruit BM
 | LED strip | D23 | NPN driver, 12V |
 | Humidifier | D2 | NPN driver, 12V |
 | Pump relay | D3 | NPN driver, 12V |
-| Dimmer 1 (heater) | gate D8, Z-C D18 | 230V AC |
-| Dimmer 2 (heater) | gate D9, Z-C D19 | 230V AC |
+| Dimmer (heater) | gate D8, Z-C D18 | 230V AC |
 
 The schematic is used where it differs from the I/O sheet: fans/LEDs are on D22/D23
 instead of D0/D1, which are the USB serial pins.
@@ -39,7 +38,7 @@ instead of D0/D1, which are the USB serial pins.
 | Condition | Action | Off again when |
 |---|---|---|
 | T ≥ *Tenp. maximoa* | **Hoztu** (fans) | T ≤ max − 1 °C |
-| T ≤ *Tenp. minimoa* | **Berotu** (dimmers + heaters, power proportional to error) | T ≥ min + 1 °C |
+| T ≤ *Tenp. minimoa* | **Berotu** (dimmer + heater, power proportional to error) | T ≥ min + 1 °C |
 | RH ≤ *Hezetasun min.* | **Hezetu** (humidifier) | RH ≥ min + 5 % |
 | every *Ureztatze tartea* hours | **Ureztatu** (pump) for *Ureztatze iraupena* s | — |
 | lux ≤ *Argitasun min.* | **Argiztatu** (LED strip) | lux ≥ min + 50 lx |

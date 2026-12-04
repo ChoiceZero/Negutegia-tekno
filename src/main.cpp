@@ -5,7 +5,7 @@
 //            LDR on A1     — light level (lux estimate)
 //  Inputs  : manual-control switch (D4), buttons atzera/OK/aurrera (D5-D7)
 //  Outputs : fans (D22), LED strip (D23), humidifier (D2), pump relay (D3),
-//            2 x AC dimmer + heater (gate D8/D9, zero-cross D18/D19)
+//            AC dimmer + heater (gate D8, zero-cross D18)
 //  Display : SSD1306 OLED 128x64 (I2C)
 // ===========================================================================
 #include <Arduino.h>

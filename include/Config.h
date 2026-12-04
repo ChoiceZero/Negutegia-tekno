@@ -24,11 +24,9 @@ constexpr uint8_t LED_STRIP = 23;      // LED zerrenda (argiztatu)
 constexpr uint8_t HUMIDIFIER = 2;      // Hezegailua (hezetu)
 constexpr uint8_t PUMP_RELAY = 3;      // Ur ponparen errelea (ureztatu)
 
-// AC dimmers (heaters, 230V) — gate (PWM) + zero-cross inputs
-constexpr uint8_t DIMMER1_GATE = 8;
-constexpr uint8_t DIMMER1_ZC = 18;     // INT3
-constexpr uint8_t DIMMER2_GATE = 9;
-constexpr uint8_t DIMMER2_ZC = 19;     // INT2
+// AC dimmer (heater, 230V) — gate (PWM) + zero-cross input
+constexpr uint8_t DIMMER_GATE = 8;
+constexpr uint8_t DIMMER_ZC = 18;      // INT3
 }  // namespace Pins
 
 namespace Cfg {

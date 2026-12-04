@@ -41,8 +41,7 @@ void Actuators::setHeaterPower(uint8_t percent) {
 
 void Actuators::applyHeat() {
   uint8_t p = state_[ACT_HEAT] ? heaterPower_ : 0;
-  AcDimmer::setPower(0, p);
-  AcDimmer::setPower(1, p);
+  AcDimmer::setPower(p);
 }
 
 void Actuators::allOff() {
