@@ -79,7 +79,7 @@ twi.eventHandler = {
 };
 
 // ---------------------------------------------------------------- pins
-// Mega pin map: D2=PE4 D3=PE5 D4=PG5 D5=PE3 D6=PH3 D7=PH4 D8=PH5 D9=PH6 D18=PD3 D22=PA0 D23=PA1
+// Mega pin map: D2=PE4 D3=PE5 D4=PG5 D5=PE3 D6=PH3 D7=PH4 D8=PH5 D18=PD3 D22=PA0 D23=PA1
 const BTN = { manual: [portG, 5], back: [portE, 3], ok: [portH, 3], fwd: [portH, 4] };
 for (const [p, i] of Object.values(BTN)) p.setPin(i, true); // pull-ups: released = HIGH
 
