@@ -4,15 +4,14 @@ C++ firmware for an **Arduino Mega 2560** that runs the greenhouse described by 
 systems flow, UI flow, LCD design, I/O sheet and wiring schematic. The display is an
 **SSD1306 128×64 OLED on I2C**.
 
-## Build & upload (PlatformIO)
+## Build & upload (Arduino IDE)
 
-```bash
-pio run                # build
-pio run -t upload      # flash the Mega
-pio device monitor     # serial log, 115200 baud
-```
-
-Libraries (installed automatically): Adafruit GFX, Adafruit SSD1306, Adafruit BME280, Adafruit Unified Sensor, Adafruit BusIO.
+1. Open `Negutegia/Negutegia.ino` in the Arduino IDE. The other `.ino` and `.h` files in the
+   folder open as tabs and are compiled together with it.
+2. Install the libraries with the Library Manager: Adafruit GFX, Adafruit SSD1306,
+   Adafruit BME280, Adafruit Unified Sensor, Adafruit BusIO.
+3. Select **Tools → Board → Arduino Mega or Mega 2560** and the right port, then **Upload**.
+4. Serial Monitor at 115200 baud shows the status log.
 
 ## Pinout (from the wiring schematic)
 
@@ -76,4 +75,4 @@ The pump switches itself off after 5 minutes in manual mode.
   keep the LDR out of the LED strip's light.
 - **Mains:** dimmer timing assumes 50 Hz.
 
-All thresholds, hysteresis values and timings are in `include/Config.h` and `src/Types.cpp`.
+All thresholds, hysteresis values and timings are in `Negutegia/Config.h` and `Negutegia/Types.ino`.
