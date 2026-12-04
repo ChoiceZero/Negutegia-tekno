@@ -2,7 +2,7 @@
 // ---------------------------------------------------------------------------
 // Hardware configuration — taken from "arduino_mega_greenhouse_schematic.svg"
 // (the schematic supersedes the I/O sheet: it moves fans/LEDs off D0/D1,
-//  which are the USB serial pins, to D22/D23, and adds the dimmer Z-C pins).
+//  which are the USB serial pins, to D22/D23, and adds the dimmer Z-C pin).
 // ---------------------------------------------------------------------------
 #include <Arduino.h>
 
@@ -54,7 +54,7 @@ constexpr float TEMP_HYST_C = 1.0f;
 constexpr float HUM_HYST_PCT = 5.0f;
 constexpr uint16_t LUX_HYST = 50;
 
-// Heater power (dimmers)
+// Heater power (dimmer)
 constexpr uint8_t HEAT_MIN_POWER = 40;      // % when just below the setpoint
 constexpr uint8_t HEAT_GAIN_PER_C = 30;     // % added per °C of error
 constexpr uint8_t HEAT_MANUAL_POWER = 100;  // % in manual mode

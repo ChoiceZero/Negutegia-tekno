@@ -3,7 +3,7 @@
 #include "Config.h"
 
 namespace {
-// Digital output pin for each actuator (ACT_HEAT uses the dimmers instead)
+// Digital output pin for each actuator (ACT_HEAT uses the dimmer instead)
 constexpr uint8_t NO_PIN = 0xFF;
 const uint8_t OUT_PIN[ACT_COUNT] = {
     Pins::FANS,        // ACT_COOL
