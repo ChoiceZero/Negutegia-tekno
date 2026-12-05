@@ -10,7 +10,7 @@ systems flow, UI flow, LCD design, I/O sheet and wiring schematic. The display i
 
 | Part | Notes |
 |---|---|
-| Arduino Mega 2560 | Genuine or clone; clones usually need a CH340 USB driver. |
+| Arduino Mega 2560 | Genuine or clone; clones with a CH340 chip may need a driver on Windows or older macOS. |
 | SSD1306 OLED, 128×64, I2C | Address 0x3C. |
 | BME280 breakout, I2C | Address 0x76 (or 0x77); 3.3 V/5 V board. |
 | LDR + 10 kΩ resistor | Divider on A1 (LDR to 5 V, resistor to GND). |
@@ -27,7 +27,7 @@ regulator must not feed the 12 V loads.
 |---|---|---|
 | **PlatformIO Core** | latest | Builds and uploads the firmware. The VS Code *PlatformIO IDE* extension can be used instead of the CLI. |
 | **Python** | 3.8 or newer | Required by PlatformIO Core. `python3 --version` checks it. |
-| **USB serial driver** | — | Only for clone boards with a CH340/CH341 chip; current Windows/macOS/Linux usually recognise genuine Mega 2560 boards without one. |
+| **USB serial driver** | — | Only for clone boards with a CH340/CH341 chip on Windows or older macOS; genuine Mega 2560 boards and current Linux kernels include the driver. |
 | **USB cable** | data-capable | Power-only cables show no serial port. |
 
 The firmware libraries are declared in [`platformio.ini`](platformio.ini) and installed
@@ -44,20 +44,22 @@ automatically on the first build — do **not** install them by hand:
 ### Install PlatformIO Core
 
 ```bash
+pipx install platformio        # recommended: isolated install
+# or, in a virtual environment / on Windows:
 python3 -m pip install -U platformio
-# or, in an isolated environment:
-pipx install platformio
 
 pio --version           # verify the install
 ```
 
-On Debian/Ubuntu, `pip` may refuse a system-wide install (PEP 668); use `pipx`, a virtual
-environment, or the official installer from <https://platformio.org/install/cli>.
+Many Linux distributions (Debian/Ubuntu, Arch, Fedora, …) refuse a system-wide `pip` install
+(PEP 668); use `pipx`, a virtual environment, or the official installer from
+<https://platformio.org/install/cli>.
 
-On Linux, allow your user to open the serial port, then log out and back in:
+On Linux, add yourself to the group that owns the serial port, then log out and back in:
 
 ```bash
-sudo usermod -aG dialout "$USER"
+ls -l /dev/ttyACM0                 # check the owning group
+sudo usermod -aG dialout "$USER"   # dialout, or uucp on Arch-based systems
 ```
 
 ### Get the source and build
@@ -87,7 +89,7 @@ pio device monitor --port /dev/ttyACM0
 | Symptom | Fix |
 |---|---|
 | `pio: command not found` | Add PlatformIO's install directory to `PATH` or reopen the shell; reinstall with `python3 -m pip install -U platformio`. |
-| `Permission denied` on `/dev/ttyACM0` | Add yourself to the `dialout` group (above) and log in again. |
+| `Permission denied` on `/dev/ttyACM0` | Add yourself to the `dialout` group (or `uucp` on Arch-based systems) and log in again. |
 | No serial port appears | Use a data USB cable; install the CH340 driver for clone boards. |
 | Library or toolchain download fails | Check the internet connection/proxy, then rerun `pio run`; `pio pkg install` re-fetches the libraries. |
 | OLED stays blank | Check the I²C wiring; the firmware expects the panel at 0x3C (change `Cfg::OLED_ADDR` in `include/Config.h` if yours is strapped to 0x3D). |
@@ -125,7 +127,7 @@ instead of D0/D1, which are the USB serial pins.
 If the BME280 fails, cooling, heating and humidifying are switched off and the sensor is
 re-initialised every 10 s. A watchdog resets the board if the loop stalls.
 
-In **manual mode** each system follows its own ON/OFF switch in the UI (heaters at 100 %).
+In **manual mode** each system follows its own ON/OFF switch in the UI (heater at 100 %).
 The pump switches itself off after 5 minutes in manual mode.
 
 ## User interface (UI flow + LCD design)
@@ -198,7 +200,7 @@ The launcher:
 1. checks the Node.js version,
 2. runs `npm install` the first time,
 3. builds the firmware with PlatformIO if `.pio/build/megaatmega2560/firmware.hex` is missing or
-   older than `src/` / `include/`,
+   older than `src/`, `include/` or `platformio.ini`,
 4. starts the emulator on <http://127.0.0.1:8777/> (the next free port if that one is busy),
 5. opens it in the browser. Press **Ctrl+C** to stop.
 
@@ -217,9 +219,10 @@ node simulator/run.mjs --hex some.hex  # run a specific firmware file
 pio run                                # 1. build the firmware -> .pio/build/megaatmega2560/firmware.hex
 cd simulator
 npm install                            # 2. install avr8js
-npm run sim                            # 3. start (env: PORT=8777, HEX=path/to/firmware.hex)
+npm run sim                            # 3. start (env: PORT=8777, HEX=../.pio/build/megaatmega2560/firmware.hex)
 ```
 
-Then open <http://127.0.0.1:8777/>.
+Then open <http://127.0.0.1:8777/>. `PORT` and `HEX` are optional; a relative `HEX` is resolved
+from the `simulator/` directory.
 
 See [simulator/README.md](simulator/README.md) for the controls, how it works and limitations.
