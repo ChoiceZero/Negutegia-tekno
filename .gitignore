@@ -2,3 +2,4 @@
 .vscode/
 *.elf
 *.hex
+simulator/node_modules/
