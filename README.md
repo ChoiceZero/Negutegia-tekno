@@ -88,7 +88,7 @@ pio device monitor --port /dev/ttyACM0
 
 | Symptom | Fix |
 |---|---|
-| `pio: command not found` | Add PlatformIO's install directory to `PATH` or reopen the shell; reinstall with `python3 -m pip install -U platformio`. |
+| `pio: command not found` | Add PlatformIO's install directory to `PATH` or reopen the shell; reinstall with `pipx install platformio` (or `pip` inside a virtual environment). |
 | `Permission denied` on `/dev/ttyACM0` | Add yourself to the `dialout` group (or `uucp` on Arch-based systems) and log in again. |
 | No serial port appears | Use a data USB cable; install the CH340 driver for clone boards. |
 | Library or toolchain download fails | Check the internet connection/proxy, then rerun `pio run`; `pio pkg install` re-fetches the libraries. |
