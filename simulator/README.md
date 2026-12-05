@@ -14,59 +14,10 @@ on an emulated ATmega2560, in your browser. No board needed.
 * **Optional closed loop**: heater, fans, humidifier and LEDs change the simulated greenhouse, so you can watch
   the control logic react (switch it off to set the sensor values by hand).
 
-## Requirements
+## Requirements and installation
 
-| Needed for | Tool | Notes |
-|---|---|---|
-| Running the simulator | **Node.js 18 or newer** | <https://nodejs.org>. Check with `node --version`. |
-| Emulator library | `avr8js` (npm) | Installed automatically by `npm install` / the launcher. |
-| Building the firmware | **PlatformIO Core** | Only if `.pio/build/megaatmega2560/firmware.hex` does not exist yet. `python -m pip install platformio` (Python 3.8+), or the VS Code PlatformIO extension. The first build downloads the AVR toolchain and Arduino libraries (a few minutes, needs internet). |
-| Viewing | Any modern browser | Chrome, Edge, Firefox. |
-
-Works on Windows, macOS and Linux.
-
-## Quick start (one command)
-
-From the repository root:
-
-```bash
-node simulator/run.mjs
-```
-
-or
-
-```bash
-cd simulator
-npm start
-```
-
-The launcher will:
-
-1. check your Node version,
-2. run `npm install` the first time,
-3. build the firmware with PlatformIO if the `.hex` is missing or older than `src/` / `include/`,
-4. start the emulator on <http://127.0.0.1:8777/> (the next free port if that one is busy),
-5. open it in your browser. Press **Ctrl+C** to stop.
-
-Launcher options:
-
-```
-node simulator/run.mjs --port 9000     # use another port
-node simulator/run.mjs --rebuild       # force a firmware rebuild
-node simulator/run.mjs --no-open       # do not open the browser
-node simulator/run.mjs --hex some.hex  # run a specific firmware file
-```
-
-## Manual steps (if you prefer)
-
-```bash
-pio run                                # 1. build the firmware  -> .pio/build/megaatmega2560/firmware.hex
-cd simulator
-npm install                            # 2. install avr8js
-npm run sim                            # 3. start (env: PORT=8777, HEX=path/to/firmware.hex)
-```
-
-then open <http://127.0.0.1:8777/>.
+Requirements, dependencies, and the one-command / manual installation steps are in the
+[main README](../README.md#simulator-no-board-needed).
 
 ## Using it
 
