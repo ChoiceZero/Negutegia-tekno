@@ -89,6 +89,8 @@ void loop() {
   const uint32_t now = millis();
   softClock.update();
 
+  Button::lockoutMs = settings.get(S_SW_DEBOUNCE) ? settings.get(S_DEBOUNCE_MS) : 0;
+
   // Physical manual switch: each flip sets manual mode ON/OFF
   uint8_t ev = manualSwitch.update(now);
   if (ev & Button::PRESS) controller.setManualMode(true);

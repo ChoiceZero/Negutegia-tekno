@@ -17,6 +17,10 @@ class Button {
   uint8_t update(uint32_t now);  // returns a bitmask of Event
   bool isDown() const { return stable_; }
 
+  // 0: settle filter (hardware RC debounce, Cfg::DEBOUNCE_MS). Otherwise software lockout
+  // debounce: take the first edge at once, then ignore the pin for this many ms.
+  static uint16_t lockoutMs;
+
  private:
   uint8_t pin_ = 0;
   bool raw_ = false;
