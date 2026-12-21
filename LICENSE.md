@@ -1,8 +1,8 @@
 # Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
 
-Copyright (c) 2026 [Tu Nombre o Nombre del Proyecto]
+Copyright (c) 2026 Negutegia-tekno
 
-Este trabajo está bajo la licencia Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International. Para ver una copia de esta licencia, visita https://creativecommons.org/licenses/by-nc-sa/4.0/.
+This work is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International license. To view a copy of this license, visit https://creativecommons.org/licenses/by-nc-sa/4.0/.
 
 ---
 
