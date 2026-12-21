@@ -27,6 +27,12 @@ regulator must not feed the 12 V loads.
 > project assumes. Check your board before wiring it: if it has no regulator, power it from
 > 3.3 V instead and adapt the electronics accordingly. The firmware does not need any change.
 
+> **Button debounce:** in this build the buttons are debounced in hardware, with a capacitor
+> across each contact, so `Cfg::SOFTWARE_DEBOUNCE` in `include/Config.h` is `false` and the
+> firmware keeps its usual settle filter (`DEBOUNCE_MS`). Without the capacitors, set it to
+> `true`: the firmware then takes the first edge at once, ignores the pin for 2 ms
+> (`DEBOUNCE_LOCKOUT_MS`), and re-arms.
+
 ### Software dependencies
 
 | Dependency | Version | Needed for |
