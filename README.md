@@ -21,6 +21,12 @@ systems flow, UI flow, LCD design, I/O sheet and wiring schematic. The display i
 See [Pinout](#pinout-from-the-wiring-schematic) for the exact connections. The Mega's 5 V
 regulator must not feed the 12 V loads.
 
+> **BME280 supply voltage:** the bare BME280 chip is a **3.3 V** part and must not be fed 5 V.
+> Many breakout boards (like the one used here) add an on-board voltage regulator (step-down),
+> so they can be powered from the Mega's **5 V** pin, which is what this
+> project assumes. Check your board before wiring it: if it has no regulator, power it from
+> 3.3 V instead and adapt the electronics accordingly. The firmware does not need any change.
+
 ### Software dependencies
 
 | Dependency | Version | Needed for |
