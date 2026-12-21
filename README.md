@@ -28,10 +28,11 @@ regulator must not feed the 12 V loads.
 > 3.3 V instead and adapt the electronics accordingly. The firmware does not need any change.
 
 > **Button debounce:** in this build the buttons are debounced in hardware, with a capacitor
-> across each contact, so `Cfg::SOFTWARE_DEBOUNCE` in `include/Config.h` is `false` and the
-> firmware keeps its usual settle filter (`DEBOUNCE_MS`). Without the capacitors, set it to
-> `true`: the firmware then takes the first edge at once, ignores the pin for 2 ms
-> (`DEBOUNCE_LOCKOUT_MS`), and re-arms.
+> across each contact, so software debounce is off by default (`Cfg::SOFTWARE_DEBOUNCE = false`
+> in `include/Config.h`) and the firmware keeps its usual settle filter (`DEBOUNCE_MS`).
+> Without the capacitors, turn *Debounce softw.* ON in the system carousel (see
+> [User interface](#user-interface-ui-flow--lcd-design)): the firmware then takes the first
+> edge at once, ignores the pin for *Debounce denbora* (default 2 ms), and re-arms.
 
 ### Software dependencies
 
@@ -150,14 +151,23 @@ The pump switches itself off after 5 minutes in manual mode.
   HOME  — readings, clock, running systems     [OK] held 1 s → KONTROL MANUALA ON/OFF
             v [atzera]    Settings carousel → [OK] → edit page
                           ([atzera] −, [aurrera] +, [OK] Ezarri)
+
+            ^ [aurrera]   HOME
+  KONTROL MANUALA — manual mode ON/OFF ([OK] = toggle)
+            v [atzera]    System carousel: Debounce softw., Debounce denbora,
+                          Pantaila min., Pantaila seg., Pantaila modua → [OK] → edit page
 ```
 
 - The manual-control carousel is only reachable while manual mode is ON.
-- Pressing back at the first element of a carousel returns home.
+- Pressing back at the first element of a carousel returns to where it was opened from.
 - Manual mode can be switched from the UI page or with the physical switch on D4
   (each flip of the switch sets manual mode to the switch position). Manual mode is OFF at start-up.
 - After 30 s without input the UI returns home and discards any unfinished edit.
-- Settings (except the clock) are stored in EEPROM.
+- Settings (except the clock) are stored in EEPROM. Setpoints saved by older firmware are kept
+  after an update; the system settings start at their defaults.
+- **Burn-in protection:** after *Pantaila min.* + *Pantaila seg.* without input (default 5 min;
+  0 min 0 s = never) the screen sleeps. *Pantaila modua* chooses **ITZALI** (panel off) or
+  **BABESA** (screensaver: a clock that moves every 5 s). The next button press only wakes it.
 
 ## Assumptions to review
 

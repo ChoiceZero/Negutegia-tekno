@@ -1,4 +1,5 @@
 #include "Types.h"
+#include "Config.h"
 
 const char* const ACT_TITLE[ACT_COUNT] = {
     "Hoztea", "Berotzea", "Hezetzea", "Ureztatzea", "Argiztatzea"};
@@ -15,6 +16,11 @@ const SettingMeta SETTING_META[S_COUNT] = {
     {"Argitasun min.",     "lx",         0,    2000,  10,   300},
     {"Ureztatze tartea",   "h",          0,    72,    1,    12},
     {"Ureztatze iraupena", "s",          5,    600,   5,    30},
+    {"Debounce softw.",    "",           0,    1,     1,    Cfg::SOFTWARE_DEBOUNCE},
+    {"Debounce denbora",   "ms",         1,    50,    1,    Cfg::DEBOUNCE_LOCKOUT_MS},
+    {"Pantaila min.",      "min",        0,    59,    1,    Cfg::SCREEN_TIMEOUT_MIN},
+    {"Pantaila seg.",      "s",          0,    55,    5,    Cfg::SCREEN_TIMEOUT_SEC},
+    {"Pantaila modua",     "",           0,    1,     1,    Cfg::SCREEN_SAVER},
     {"Ordua",              "h",          0,    23,    1,    12},
     {"Minutuak",           "min",        0,    59,    1,    0},
 };

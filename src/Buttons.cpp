@@ -1,6 +1,8 @@
 #include "Buttons.h"
 #include "Config.h"
 
+uint16_t Button::lockoutMs = 0;
+
 void Button::begin(uint8_t pin) {
   pin_ = pin;
   pinMode(pin_, INPUT_PULLUP);
@@ -12,8 +14,8 @@ uint8_t Button::update(uint32_t now) {
   uint8_t ev = NONE;
   bool r = digitalRead(pin_) == LOW;
   bool changed;
-  if (Cfg::SOFTWARE_DEBOUNCE) {
-    changed = r != stable_ && now - rawChangedAt_ >= Cfg::DEBOUNCE_LOCKOUT_MS;
+  if (lockoutMs) {
+    changed = r != stable_ && now - rawChangedAt_ >= lockoutMs;
     if (changed) rawChangedAt_ = now;  // start the lockout window
   } else {
     if (r != raw_) {
