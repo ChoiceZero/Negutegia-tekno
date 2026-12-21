@@ -18,6 +18,7 @@ const SettingMeta SETTING_META[S_COUNT] = {
     {"Ureztatze iraupena", "s",          5,    600,   5,    30},
     {"Debounce softw.",    "",           0,    1,     1,    Cfg::SOFTWARE_DEBOUNCE},
     {"Debounce denbora",   "ms",         1,    50,    1,    Cfg::DEBOUNCE_LOCKOUT_MS},
+    {"Beti piztuta",       "",           0,    1,     1,    Cfg::SCREEN_AWAKE},
     {"Pantaila min.",      "min",        0,    59,    1,    Cfg::SCREEN_TIMEOUT_MIN},
     {"Pantaila seg.",      "s",          0,    55,    5,    Cfg::SCREEN_TIMEOUT_SEC},
     {"Pantaila modua",     "",           0,    1,     1,    Cfg::SCREEN_SAVER},

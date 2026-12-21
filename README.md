@@ -154,7 +154,7 @@ The pump switches itself off after 5 minutes in manual mode.
 
             ^ [aurrera]   HOME
   KONTROL MANUALA — manual mode ON/OFF ([OK] = toggle)
-            v [atzera]    System carousel: Debounce softw., Debounce denbora,
+            v [atzera]    System carousel: Debounce softw., Debounce denbora, Beti piztuta,
                           Pantaila min., Pantaila seg., Pantaila modua → [OK] → edit page
 ```
 
@@ -166,8 +166,9 @@ The pump switches itself off after 5 minutes in manual mode.
 - Settings (except the clock) are stored in EEPROM. Setpoints saved by older firmware are kept
   after an update; the system settings start at their defaults.
 - **Burn-in protection:** after *Pantaila min.* + *Pantaila seg.* without input (default 5 min;
-  0 min 0 s = never) the screen sleeps. *Pantaila modua* chooses **ITZALI** (panel off) or
-  **BABESA** (screensaver: a clock that moves every 5 s). The next button press only wakes it.
+  0 min 0 s = never) the screen sleeps, unless *Beti piztuta* (keep awake) is ON.
+  *Pantaila modua* chooses **ITZALI** (panel off) or **BABESA** (screensaver: a clock that
+  moves every 5 s). The next button press only wakes it.
 
 ## Assumptions to review
 

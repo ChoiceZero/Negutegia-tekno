@@ -85,6 +85,7 @@ constexpr uint16_t REPEAT_RATE_MS = 150;
 constexpr uint16_t UI_REFRESH_MS = 250;
 constexpr uint32_t UI_TIMEOUT_MS = 30000;   // back to home after inactivity
 // Burn-in protection defaults (UI-editable): sleep after this long without input
+constexpr bool SCREEN_AWAKE = false;        // true = never sleep
 constexpr uint8_t SCREEN_TIMEOUT_MIN = 5;
 constexpr uint8_t SCREEN_TIMEOUT_SEC = 0;
 constexpr bool SCREEN_SAVER = true;         // false = switch the panel off instead

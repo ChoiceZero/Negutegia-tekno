@@ -34,6 +34,7 @@ enum SettingId : uint8_t {
   S_SYS_FIRST,      // ---- system carousel (from the KONTROL MANUALA page)
   S_SW_DEBOUNCE = S_SYS_FIRST,  // 0/1 -> software lockout debounce for the buttons
   S_DEBOUNCE_MS,    // ms   -> lockout time
+  S_SCREEN_AWAKE,   // 0/1  -> 1 = keep the screen awake (never sleep)
   S_SCREEN_MIN,     // min  -> screen timeout, minutes part (0 min 0 s = never)
   S_SCREEN_SEC,     // s    -> screen timeout, seconds part
   S_SCREEN_SAVER,   // 0/1  -> 0 = screen off, 1 = screensaver

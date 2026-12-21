@@ -134,7 +134,7 @@ void Ui::update(uint32_t now) {
 
   // Burn-in protection: sleep after the screen timeout (0 min 0 s = never)
   uint32_t sleepMs = (set_.get(S_SCREEN_MIN) * 60UL + set_.get(S_SCREEN_SEC)) * 1000UL;
-  if (!asleep_ && sleepMs && now - lastInputMs_ >= sleepMs) {
+  if (!asleep_ && !set_.get(S_SCREEN_AWAKE) && sleepMs && now - lastInputMs_ >= sleepMs) {
     asleep_ = true;
     if (ok_ && !set_.get(S_SCREEN_SAVER)) d_.ssd1306_command(SSD1306_DISPLAYOFF);
   }
@@ -258,7 +258,7 @@ void Ui::drawManualList() {
 }
 
 void Ui::formatValue(char* buf, size_t len, SettingId id, int16_t v) const {
-  if (id == S_SW_DEBOUNCE) snprintf(buf, len, "%s", v ? "ON" : "OFF");
+  if (id == S_SW_DEBOUNCE || id == S_SCREEN_AWAKE) snprintf(buf, len, "%s", v ? "ON" : "OFF");
   else if (id == S_SCREEN_SAVER) snprintf(buf, len, "%s", v ? "BABESA" : "ITZALI");
   else snprintf(buf, len, "%d%s", v, SETTING_META[id].unit);
 }
