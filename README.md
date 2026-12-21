@@ -21,6 +21,19 @@ systems flow, UI flow, LCD design, I/O sheet and wiring schematic. The display i
 See [Pinout](#pinout-from-the-wiring-schematic) for the exact connections. The Mega's 5 V
 regulator must not feed the 12 V loads.
 
+> **BME280 supply voltage:** the bare BME280 chip is a **3.3 V** part and must not be fed 5 V.
+> Many breakout boards (like the one used here) add an on-board voltage regulator (step-down),
+> so they can be powered from the Mega's **5 V** pin, which is what this
+> project assumes. Check your board before wiring it: if it has no regulator, power it from
+> 3.3 V instead and adapt the electronics accordingly. The firmware does not need any change.
+
+> **Button debounce:** in this build the buttons are debounced in hardware, with a capacitor
+> across each contact, so software debounce is off by default (`Cfg::SOFTWARE_DEBOUNCE = false`
+> in `include/Config.h`) and the firmware keeps its usual settle filter (`DEBOUNCE_MS`).
+> Without the capacitors, turn *Debounce softw.* ON in the system carousel (see
+> [User interface](#user-interface-ui-flow--lcd-design)): the firmware then takes the first
+> edge at once, ignores the pin for *Debounce denbora* (default 2 ms), and re-arms.
+
 ### Software dependencies
 
 | Dependency | Version | Needed for |
@@ -138,14 +151,24 @@ The pump switches itself off after 5 minutes in manual mode.
   HOME  — readings, clock, running systems     [OK] held 1 s → KONTROL MANUALA ON/OFF
             v [atzera]    Settings carousel → [OK] → edit page
                           ([atzera] −, [aurrera] +, [OK] Ezarri)
+
+            ^ [aurrera]   HOME
+  KONTROL MANUALA — manual mode ON/OFF ([OK] = toggle)
+            v [atzera]    System carousel: Debounce softw., Debounce denbora, Beti piztuta,
+                          Pantaila min., Pantaila seg., Pantaila modua → [OK] → edit page
 ```
 
 - The manual-control carousel is only reachable while manual mode is ON.
-- Pressing back at the first element of a carousel returns home.
+- Pressing back at the first element of a carousel returns to where it was opened from.
 - Manual mode can be switched from the UI page or with the physical switch on D4
   (each flip of the switch sets manual mode to the switch position). Manual mode is OFF at start-up.
 - After 30 s without input the UI returns home and discards any unfinished edit.
-- Settings (except the clock) are stored in EEPROM.
+- Settings (except the clock) are stored in EEPROM. Setpoints saved by older firmware are kept
+  after an update; the system settings start at their defaults.
+- **Burn-in protection:** after *Pantaila min.* + *Pantaila seg.* without input (default 5 min;
+  0 min 0 s = never) the screen sleeps, unless *Beti piztuta* (keep awake) is ON.
+  *Pantaila modua* chooses **ITZALI** (panel off) or **BABESA** (screensaver: a clock that
+  moves every 5 s). The next button press only wakes it.
 
 ## Assumptions to review
 

@@ -13,6 +13,10 @@
 //   Etxea (home) ----------------------------------------------
 //                 [atzera]  v  Settings carousel -> value edit page
 //   [OK] held on home  -> "KONTROL MANUALA" on/off page
+//                         [atzera] v  System carousel (debounce, screen timeout)
+//
+// After the screen timeout without input the panel sleeps (off or screensaver);
+// the next button press only wakes it.
 class Ui {
  public:
   enum Input : uint8_t { IN_BACK, IN_OK, IN_OK_LONG, IN_FWD };
@@ -27,7 +31,7 @@ class Ui {
   void update(uint32_t now);  // timeouts + periodic redraw
 
  private:
-  enum Screen : uint8_t { HOME, MANUAL_MODE, MANUAL_LIST, SETTINGS_LIST, SETTING_EDIT };
+  enum Screen : uint8_t { HOME, MANUAL_MODE, MANUAL_LIST, SETTINGS_LIST, SYS_LIST, SETTING_EDIT };
 
   void go(Screen s, uint8_t index = 0);
   void render();
@@ -36,13 +40,13 @@ class Ui {
   void drawManualList();
   void drawSettingsList();
   void drawSettingEdit();
+  void drawScreensaver();
 
   // drawing helpers
   void centerText(const char* s, int16_t y, uint8_t size = 1, int16_t areaW = 128);
   void title(const char* s, int16_t y, int16_t areaW = 128);
   void chevronUp(int16_t cx, int16_t y);
   void chevronDown(int16_t cx, int16_t y);
-  void chevronLeft(int16_t x, int16_t cy);
   void chevronRight(int16_t x, int16_t cy);
   void toggle(int16_t cx, int16_t y, bool on);
   void formatValue(char* buf, size_t len, SettingId id, int16_t v) const;
@@ -59,6 +63,7 @@ class Ui {
   uint8_t index_ = 0;       // item in the current carousel
   int16_t editValue_ = 0;   // value being edited
   bool dirty_ = true;
+  bool asleep_ = false;     // screen timeout reached
   uint32_t lastInputMs_ = 0;
   uint32_t lastDrawMs_ = 0;
 };

@@ -69,7 +69,14 @@ constexpr uint16_t DIMMER_GATE_PULSE_US = 100;
 constexpr uint32_t PUMP_MANUAL_MAX_MS = 5UL * 60UL * 1000UL;
 
 // Buttons
+// Defaults; both can be changed from the UI (system carousel) and are kept in EEPROM.
+// false: the buttons are debounced in hardware (RC capacitor); keep the
+//        existing settle filter (input must be stable for DEBOUNCE_MS).
+// true:  software lockout debounce: take the first edge at once, then ignore
+//        the pin for DEBOUNCE_LOCKOUT_MS before re-arming.
+constexpr bool SOFTWARE_DEBOUNCE = false;
 constexpr uint16_t DEBOUNCE_MS = 30;
+constexpr uint16_t DEBOUNCE_LOCKOUT_MS = 2;  // millis() ticks at 1 ms, so the real lockout is 1-2 ms
 constexpr uint16_t LONG_PRESS_MS = 1000;    // "[OK] denbora bat"
 constexpr uint16_t REPEAT_DELAY_MS = 500;
 constexpr uint16_t REPEAT_RATE_MS = 150;
@@ -77,4 +84,10 @@ constexpr uint16_t REPEAT_RATE_MS = 150;
 // UI
 constexpr uint16_t UI_REFRESH_MS = 250;
 constexpr uint32_t UI_TIMEOUT_MS = 30000;   // back to home after inactivity
+// Burn-in protection defaults (UI-editable): sleep after this long without input
+constexpr bool SCREEN_AWAKE = false;        // true = never sleep
+constexpr uint8_t SCREEN_TIMEOUT_MIN = 5;
+constexpr uint8_t SCREEN_TIMEOUT_SEC = 0;
+constexpr bool SCREEN_SAVER = true;         // false = switch the panel off instead
+constexpr uint16_t SCREEN_SAVER_MOVE_MS = 5000;
 }  // namespace Cfg
